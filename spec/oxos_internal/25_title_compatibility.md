@@ -69,6 +69,10 @@ results are written into the file, and the patcher applies them.
   0x1E, 0xC0000094). The patch at 0x213AD6 retargets the `jbe` that is taken only for a count of 0 (`76 4B` > `76 94`) to the routine's own failure path (state
   3, as when the lookup fails), so sign-in fails and the title carries on. Checked on the Modxo console: the crash reproduced with the trace kernel, and with
   the patch written sign-in no longer stops the title.
+  - UIX Lite v0.6.261204 (`[FFFE0000]`, the dashboard's title ID; 2026-12-11): its disc images (`default.iso` / `default.cci` in a Launcher folder) send
+    the 0x4C-byte mount request OXOS takes (spec 16 §2), but only on kernel build 8008 or later. Its three build checks, in its own `.uixlite` section
+    (0x1FFF9E, 0x200295, 0x201248), compare with 0 instead of 8007 / 8008, as the ISO launcher fix in `[*]` does; the 5960 dashboard's code is not touched.
+    Checked on a console (2026-12-11): Halo's `default.iso`, started from UIX Lite, mounted and booted through its quick reboot.
 
 ### 3.1 The file
 `C:\OXOS\oxos_title_patches.ini`, read through `\Device\Harddisk0\Partition2`. On a FATX disk that is C:; on an exFAT disk it is

@@ -30,7 +30,8 @@ rmenhal's NKPatcher interface, with Hermes's request layout; the slots are OXOS'
 - Such a launcher takes this route, which cannot mount a CCI, when the kernel's build number (`XboxKrnlVersion`) is below 8008; with 8008 or more it opens
   `\Device\Virtual0\Image0` and sends 0x0CE52B02, then 0x0CE52B01 with the 0x4C-byte layout (type `D`, or `d` for a CCI; link `\Device\CdRom0`). OXOS
   keeps the stock build number, and a patch in the shipped title patch file's `[*]` section (spec 25 §3, "All Title Patcher") turns the launcher's two
-  build checks into "below 0", so it takes the second route, CCI images included.
+  build checks into "below 0", so it takes the second route, CCI images included. UIX Lite's disc images (its Launcher, `default.iso` / `default.cci`) send
+  the 0x4C-byte request only on build 8008 or later; `[FFFE0000]` in the same file turns its checks off too (spec 25 §3).
 - A mount first unmounts its target (as NKPatcher's attach does): every slot through the control device, its own slot through an image device.
 - Types `D` (plain) and `d` (CCI), as Hermes sends them, and 0 (plain: NKPatcher's request, whose dword part count leaves the type byte 0) are accepted.
   Other types fail with STATUS_INVALID_DEVICE_REQUEST.

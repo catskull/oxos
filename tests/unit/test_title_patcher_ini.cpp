@@ -219,7 +219,7 @@ TEST(Patches, ShippedFileParses) {
     // Each title with the certificate version its patches were observed in (spec/oxos_internal/44 §7).
     const std::pair<uint32_t, uint32_t> observed[] = {{0x56550013u, 1}, {0x4541038Bu, 3}, {0x4D530031u, 5}, {0x56550041u, 2}, {0x48450001u, 2},
                                                       {0x53430007u, 2}, {0x56550039u, 3}, {0x45410042u, 3},
-                                                      {0x434D0050u, 1}};
+                                                      {0x434D0050u, 1}, {0xFFFE0000u, 408857856u}};
     for (auto [title, version] : observed) {
         INI_PATCH_COUNTS t;
         for (auto &p : Parse(text, title, version, &t, 1 << 16)) {
